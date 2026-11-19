@@ -61,7 +61,7 @@
         <main>
             <section class="fps-hero">
                 <div class="fps-hero-media">
-                    <img src="../../Images/FPSFramework/CurrentInGameScreenshot.png" alt="Multiplayer FPS Framework in-game">
+                    <img src="../../Images/FPSFramework/CurrentInGameScreenshot-web.jpg" alt="Multiplayer FPS Framework in-game">
                 </div>
                 <div class="fps-hero-copy">
                     <p class="fps-kicker">Competitive Shooter Framework &mdash; In Active Development</p>
@@ -105,7 +105,7 @@
                         </p>
                     </div>
                     <div class="image-content">
-                        <img src="../../Images/FPSFramework/CurrentInGameScreenshot.png" alt="Project progress screenshot">
+                        <img src="../../Images/FPSFramework/CurrentInGameScreenshot-web.jpg" alt="Project progress screenshot">
                     </div>
                 </article>
 
@@ -220,13 +220,13 @@
                     </article>
 
                     <article class="sys-card">
-                        <h3>Aaa Killcam Replay</h3>
+                        <h3>Killcam Replay</h3>
                         <p>I engineered a server-authorized replay system split into three specialized classes to ensure 1:1 visual parity without memory bloat. The <code>UKillCamRecorderComponent</code> captures compressed <code>FPlayerSnapshot</code> structs (transform, control rotation, weapon class pointer, firing state) every 0.05 seconds, actively trimming data older than 5 seconds.</p>
                         <p>The local spectator actor (<code>AKillCamGhost</code>) dynamically spawns and destroys weapon classes based on the recorded timeline. To preserve immersion, it forces visibility on 1st-person meshes and hides live actors. Background combatants (<code>AKillCamOtherPlayer</code>) synchronize to a Master Clock, firing collision-safe VFX traces that explicitly ignore live players.</p>
                     </article>
 
                     <article class="sys-card">
-                        <h3>Eos Architecture & Social Overlay</h3>
+                        <h3>EOS Architecture & Social Overlay</h3>
                         <p>The backend relies on Epic Online Services (EOS) via the EOS Integration Kit. To mimic AAA lobby flows, the framework uses <code>bUseLobbiesIfAvailable</code> to create persistent data lobbies on the main menu, keeping parties together with full Voice Chat support without needing an active server IP.</p>
                         <p>The C++ subsystem binds directly to the Epic Games Social Overlay (Shift+F3) via <code>OnSessionUserInviteAcceptedDelegate</code>, intercepting accepted invites to seamlessly pull players into the host's party. Additionally, I wrote a custom <code>FSaneEOSLogWriter</code> that actively scrubs sensitive Dev Portal credentials before writing output logs, and utilized <code>ClientReturnToMainMenuWithTextReason</code> to gracefully handle party state edge cases.</p>
                     </article>

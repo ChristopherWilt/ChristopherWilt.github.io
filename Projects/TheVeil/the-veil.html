@@ -76,6 +76,10 @@
                         a day-of coordinator, a vendor and a staff member all read from the same tables, and the
                         database &mdash; not the client &mdash; decides what each of them is allowed to see.
                     </p>
+                    <div class="closing-actions">
+                        <a href="https://apps.apple.com/app/id6794404859" target="_blank" class="btn-outline"><i class="fab fa-apple"></i> APP STORE</a>
+                        <a href="https://play.google.com/store/apps/details?id=com.wiltinteractive.theveil" target="_blank" class="btn-outline"><i class="fab fa-google-play"></i> GOOGLE PLAY</a>
+                    </div>
                 </div>
             </section>
 
@@ -136,8 +140,9 @@
                         <p>
                             Five distinct human roles touch a single wedding &mdash; host, secondary host, co-planner,
                             day-of coordinator and plain guest &mdash; and none of them exist as a row in a roles table.
-                            Access is <strong>derived</strong> by two SQL predicates that every shared table is guarded
-                            with, which means a role can never drift out of sync with the permission it implies.
+                            Access is <strong>derived</strong> by two SQL predicates plus seven module-scoped grants,
+                            and those guard all ~27 shared tables, which means a role can never drift out of sync with
+                            the permission it implies.
                         </p>
                         <p>
                             That produces two enforcement tiers. <strong>Tier A &mdash; money</strong> (registry,
@@ -236,7 +241,7 @@
                     <div class="text-content">
                         <h3>05. Payments: The Client Never Sends a Price</h3>
                         <p>
-                            Five payment flows run through Stripe and RevenueCat: consumer subscriptions on web,
+                            Five payment flows run through Stripe, Stripe Connect and RevenueCat: consumer subscriptions on web,
                             the same subscriptions through the app stores, guest contributions to cash funds,
                             couple-to-vendor booking payments, and vendor Pro subscriptions. Platform fees are charged
                             at the edge &mdash; 1.5% on cash funds (waived on Plus) and 3% on vendor bookings (waived on
@@ -250,7 +255,7 @@
                             wins.
                         </p>
                         <p>
-                            The Stripe webhook is the <strong>single writer</strong> of booking rows on payment, keyed
+                            The Stripe webhook is the <strong>single, idempotent writer</strong> of booking rows on payment, keyed
                             on the checkout session id and idempotent against Stripe's at-least-once delivery. That one
                             row then feeds both the couple's budget ledger and the day-of vendor sheet, so the two
                             physically cannot disagree about who is showing up.
@@ -276,7 +281,7 @@
                     <div class="text-content">
                         <h3>06. The AI DJ &mdash; Three Signals, Thirteen Briefs</h3>
                         <p>
-                            The music engine takes three inputs and the entire job is keeping them distinct.
+                            The AI curation engine behind the music takes three inputs, and the entire job is keeping them distinct.
                             <strong>The questionnaire</strong> is explicit instruction, so it wins as a hard constraint.
                             <strong>Spotify</strong> supplies taste texture &mdash; and the genre tags inferred for a
                             couple's artists turn out to be far more useful than the artist names, because nobody wants
@@ -305,7 +310,7 @@
                     <div class="text-content">
                         <h3>07. A Checklist That Is a Dependency Graph</h3>
                         <p>
-                            The planning checklist is generated from the couple's date, budget and location as a set of
+                            The dependency-aware planning generator builds the checklist from the couple's date, budget and location as a set of
                             tasks carrying <strong>day offsets relative to the wedding</strong>, a category, an
                             estimated cost, and an index pointing at the task each one depends on. Booking a
                             photographer depends on booking a venue; the graph knows it.
@@ -443,9 +448,50 @@
                     <div class="image-content">
                         <img src="../../Images/TheVeil/TheVeil_Banner.png" alt="The Veil store feature graphic" class="ui-clip">
                         <p class="img-caption">
-                            Shipped to the App Store and Google Play from a single Expo codebase, with store-parity
+                            Shipped to the <a href="https://apps.apple.com/app/id6794404859" target="_blank" style="color: var(--accent-red); text-decoration: none;">App Store</a> and
+                            <a href="https://play.google.com/store/apps/details?id=com.wiltinteractive.theveil" target="_blank" style="color: var(--accent-red); text-decoration: none;">Google Play</a> from a single Expo codebase, with store-parity
                             pricing reconciled against the edge functions that actually charge.
                         </p>
+                    </div>
+                </article>
+
+                <article class="content-block">
+                    <div class="text-content">
+                        <h3>11. An API Other Software Can Build On</h3>
+                        <p>
+                            Businesses get a <strong>key-scoped public REST API</strong>. Every call goes through one
+                            database function that finds the key, checks the plan, the member's seat, the scope and
+                            the rate limit, runs the route as the member who made the key, and writes an audit row. A
+                            key can never read more than the person who created it.
+                        </p>
+                        <p>
+                            Outbound events are <strong>signed webhooks</strong>: an HMAC-SHA256 over the timestamp and
+                            body, so a receiver can reject forgeries and replays. Delivery is HTTPS-only, follows no
+                            redirects, and checks the endpoint's addresses first, so a customer-supplied URL can never
+                            point the platform at an internal network.
+                        </p>
+                        <p>
+                            The same gate backs a <strong>Zapier app</strong>, <strong>QuickBooks Online</strong>
+                            accounting sync, and an <strong>MCP server</strong> that Claude and ChatGPT connect to by
+                            signing in with OAuth 2.1. Every MCP tool is an API call underneath, so it inherits exactly
+                            the same keys, scopes, limits and audit trail.
+                        </p>
+                    </div>
+                    <div class="image-content">
+<pre class="arch-diagram">
+ REST key · Zapier · MCP (OAuth 2.1)
+        │
+        ▼
+ api_call()  ── one gate in Postgres
+   key → plan → seat → scope
+   → rate limit → audit row
+        │
+        ├─► runs as the key's member
+        │
+        └─► events out as signed webhooks
+              HMAC-SHA256(ts.body)
+              https only · no redirects
+</pre>
                     </div>
                 </article>
             </div>
@@ -457,7 +503,7 @@
                     <div class="p-icon"><i class="fas fa-layer-group"></i></div>
                     <h4>Migrations are append-only and numbered</h4>
                     <p>
-                        257 of them, applied in order, never edited after the fact. Every one carries a header
+                        550 of them, applied in order, never edited after the fact. Every one carries a header
                         explaining <em>why</em> &mdash; a convention, not decoration. The reasoning has repeatedly
                         mattered more than the SQL, because the next person to touch a policy needs to know what it
                         was protecting against.
@@ -577,6 +623,8 @@
                 </p>
                 <div class="closing-actions">
                     <a href="https://theveilwedding.com" target="_blank" class="btn-outline">VISIT THE VEIL</a>
+                    <a href="https://apps.apple.com/app/id6794404859" target="_blank" class="btn-outline">APP STORE</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.wiltinteractive.theveil" target="_blank" class="btn-outline">GOOGLE PLAY</a>
                     <a href="../projects.html" class="btn-outline">ALL PROJECTS</a>
                 </div>
             </section>
