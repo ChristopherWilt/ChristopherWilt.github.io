@@ -394,6 +394,115 @@
     margin-top: 2rem;
 }
 
+/* ---------- RELEASE TIMELINE ---------- */
+.release-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+}
+
+@media (max-width: 1100px) {
+    .release-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.rt-item {
+    position: relative;
+    padding: 1.5rem 1.4rem 1.4rem;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    border-top: 2px solid rgba(217, 196, 143, 0.45);
+    background: rgba(18, 18, 18, 0.5);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rt-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(217, 196, 143, 0.35);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.rt-item.rt-now { border-top-color: var(--accent-red); }
+
+.rt-date {
+    display: block;
+    margin-bottom: 0.55rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--veil-gold);
+}
+
+.rt-now .rt-date { color: var(--accent-red); }
+
+.rt-item h4 {
+    margin: 0 0 0.6rem 0;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.35;
+}
+
+.rt-item p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+.rt-item code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85em;
+    color: var(--veil-gold);
+}
+
+/* ---------- "NEW SINCE" TAG ---------- */
+.text-content .new-tag {
+    display: inline-block;
+    margin: 0 0 0.9rem 0;
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    line-height: 1.6;
+    color: var(--accent-red);
+    background: rgba(255, 46, 84, 0.08);
+    border: 1px solid rgba(255, 46, 84, 0.28);
+}
+
+/* ---------- FULL-WIDTH SCREENSHOT BLOCKS ---------- */
+/* Wide captures of the web app read better across the whole column: text
+   above, screenshot below. */
+.content-block.stacked {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+}
+
+.content-block.stacked .text-content {
+    column-count: 2;
+    column-gap: 50px;
+}
+
+.content-block.stacked .text-content h3,
+.content-block.stacked .text-content .new-tag { column-span: all; }
+
+.content-block.stacked .text-content p { break-inside: avoid; }
+
+.content-block.stacked .image-content .ui-clip {
+    display: block;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.staff-matrix .rm-head,
+.staff-matrix .rm-row { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 1fr); }
+.staff-matrix .rm-row span + span { color: var(--text-muted); font-weight: 600; }
+.staff-matrix .rm-row span:nth-child(2) { color: #fff; }
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 900px) {
     .veil-hero {
@@ -410,6 +519,11 @@
     .stat-num { font-size: 1.7rem; }
     .closing-note { padding: 1.8rem 1.4rem; }
     .closing-actions .btn-outline { width: 100%; }
+}
+
+@media (max-width: 900px) {
+    .content-block.stacked .text-content { column-count: 1; }
+    .release-timeline { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 480px) {

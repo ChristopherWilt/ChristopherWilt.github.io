@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Veil - Wedding Platform | Christopher Wilt</title>
     <!-- social preview -->
-    <meta name="description" content="A full-stack wedding platform and vendor marketplace: Next.js 15, React Native, PostgreSQL with row-level security, Stripe Connect and Deno edge functions — built solo.">
+    <meta name="description" content="A live wedding platform built solo: two native apps (couples and vendors), a Next.js 16 portal and staff console, PostgreSQL with row-level security, Stripe Connect, a browser photo editor with camera RAW, and 140 Deno edge functions.">
     <meta name="author" content="Christopher Wilt">
     <meta name="theme-color" content="#050505">
     <link rel="canonical" href="https://christopherwilt.github.io/Projects/TheVeil/the-veil.html">
@@ -15,7 +15,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Christopher Wilt">
     <meta property="og:title" content="The Veil — Wedding Platform | Christopher Wilt">
-    <meta property="og:description" content="A full-stack wedding platform and vendor marketplace: Next.js 15, React Native, PostgreSQL with row-level security, Stripe Connect and Deno edge functions — built solo.">
+    <meta property="og:description" content="A live wedding platform built solo: two native apps (couples and vendors), a Next.js 16 portal and staff console, PostgreSQL with row-level security, Stripe Connect, a browser photo editor with camera RAW, and 140 Deno edge functions.">
     <meta property="og:url" content="https://christopherwilt.github.io/Projects/TheVeil/the-veil.html">
     <meta property="og:image" content="https://christopherwilt.github.io/Images/og-preview.png">
     <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
     <meta property="og:image:alt" content="Christopher Wilt — Gameplay &amp; Systems Engineer">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The Veil — Wedding Platform | Christopher Wilt">
-    <meta name="twitter:description" content="A full-stack wedding platform and vendor marketplace: Next.js 15, React Native, PostgreSQL with row-level security, Stripe Connect and Deno edge functions — built solo.">
+    <meta name="twitter:description" content="A live wedding platform built solo: two native apps (couples and vendors), a Next.js 16 portal and staff console, PostgreSQL with row-level security, Stripe Connect, a browser photo editor with camera RAW, and 140 Deno edge functions.">
     <meta name="twitter:image" content="https://christopherwilt.github.io/Images/og-preview.png">
     <!-- /social preview -->
     <link rel="stylesheet" href="../../style.css">
@@ -47,7 +47,7 @@
                 </a>
                 <div class="header-title">
                     <h1>THE <span class="text-red">VEIL</span></h1>
-                    <p>Next.js 15 | React Native (Expo) | PostgreSQL + RLS | Stripe Connect | Deno Edge Functions</p>
+                    <p>Next.js 16 | React Native (Expo) &times; 2 | PostgreSQL + RLS | Stripe Connect | Deno Edge Functions | WebGL2 + WASM</p>
                     <p>Founder &amp; Lead Systems Architect &mdash; solo build, April 2026 &rarr; Present</p>
                 </div>
             </div>
@@ -62,35 +62,96 @@
             <section class="veil-hero">
                 <img src="../../Images/TheVeil/TheVeil_Logo.png" alt="The Veil logo" class="veil-logo">
                 <div class="veil-hero-copy">
-                    <p class="veil-kicker">Live Product &mdash; iOS, Android &amp; Web</p>
-                    <h2>A wedding platform in two halves that share one database.</h2>
+                    <p class="veil-kicker">Live Product &mdash; 2 apps in both stores + the web</p>
+                    <h2>One wedding, everyone on it &mdash; and one database deciding who sees what.</h2>
                     <p>
-                        The Veil is a consumer planning app for couples and their guests, a vendor CRM and marketplace
-                        for the businesses they hire, and a single Postgres instance underneath both &mdash; where the
-                        permission model, the pricing authority and the audit trail actually live. I designed, built,
-                        secured and shipped all three surfaces solo: schema, API, edge functions, mobile client, web
-                        client, payments, moderation tooling and the go-to-market machinery.
+                        The Veil is a planning app for couples and their guests, <strong>The Veil Vendors</strong> &mdash;
+                        a second native app for the businesses they hire &mdash; a web portal and CRM for those
+                        businesses, a staff console for the company, and a single Postgres instance underneath all of
+                        it, where the permission model, the pricing authority and the audit trail actually live. I
+                        designed, built, secured and shipped every surface solo: schema, API, 140 edge functions, both
+                        mobile clients, the web app, payments, a browser photo editor, moderation and the go-to-market
+                        machinery.
                     </p>
                     <p>
-                        The interesting engineering here is not the feature list. It is that a guest, a co-planner,
-                        a day-of coordinator, a vendor and a staff member all read from the same tables, and the
-                        database &mdash; not the client &mdash; decides what each of them is allowed to see.
+                        The interesting engineering is not the feature list. It is that a guest, a co-planner, a
+                        day-of coordinator, a caterer, a photographer, a bookkeeper and a staff member all read from
+                        the same tables, and the database &mdash; not the client &mdash; decides what each of them is
+                        allowed to see. Since this page was first written in September, the platform has roughly
+                        doubled: a second app, a simulator that sells the product on its own, a payments rework, a
+                        Lightroom-style editor and a release process built around switches.
                     </p>
                     <div class="closing-actions">
                         <a href="https://apps.apple.com/app/id6794404859" target="_blank" class="btn-outline"><i class="fab fa-apple"></i> APP STORE</a>
                         <a href="https://play.google.com/store/apps/details?id=com.wiltinteractive.theveil" target="_blank" class="btn-outline"><i class="fab fa-google-play"></i> GOOGLE PLAY</a>
+                        <a href="https://theveilwedding.com/try" target="_blank" class="btn-outline"><i class="fas fa-play"></i> TRY THE DEMO WEDDING</a>
                     </div>
                 </div>
             </section>
 
             <!-- ================= STAT STRIP ================= -->
             <section class="stat-strip">
-                <div class="stat"><span class="stat-num">300K</span><span class="stat-label">Lines of Code</span></div>
-                <div class="stat"><span class="stat-num">550</span><span class="stat-label">SQL Migrations</span></div>
-                <div class="stat"><span class="stat-num">75</span><span class="stat-label">Edge Functions</span></div>
-                <div class="stat"><span class="stat-num">33</span><span class="stat-label">App Screens</span></div>
-                <div class="stat"><span class="stat-num">3</span><span class="stat-label">Shipped Surfaces</span></div>
+                <div class="stat"><span class="stat-num">640K</span><span class="stat-label">Lines of Code</span></div>
+                <div class="stat"><span class="stat-num">1,000+</span><span class="stat-label">SQL Migrations</span></div>
+                <div class="stat"><span class="stat-num">140</span><span class="stat-label">Edge Functions</span></div>
+                <div class="stat"><span class="stat-num">2</span><span class="stat-label">Native Apps</span></div>
+                <div class="stat"><span class="stat-num">73</span><span class="stat-label">App Screens</span></div>
                 <div class="stat"><span class="stat-num">1</span><span class="stat-label">Engineer</span></div>
+            </section>
+
+            <!-- ================= RELEASE TIMELINE ================= -->
+            <h2 class="veil-section-head">WHAT SHIPPED <span class="text-red">SINCE LAUNCH</span></h2>
+
+            <section class="release-timeline">
+                <div class="rt-item">
+                    <span class="rt-date">Sep 2026</span>
+                    <h4>Marketing site &amp; hardening</h4>
+                    <p>theveilwedding.com launches. A security pass adds caller checks to edge functions that lacked them, starts a
+                    Content-Security-Policy and moves to the Next.js release that closed an unauthenticated RCE in the
+                    image optimizer.</p>
+                </div>
+                <div class="rt-item">
+                    <span class="rt-date">26 Sep &ndash; 1 Oct</span>
+                    <h4>The Veil Vendors</h4>
+                    <p>A second Expo app, for businesses, with its own bundle ID, store listings and push tokens, on the
+                    same backend. On Google Play within the week.</p>
+                </div>
+                <div class="rt-item">
+                    <span class="rt-date">9 Oct</span>
+                    <h4>v1.1.1 &ndash; 1.1.5</h4>
+                    <p>Each plan's features enforced in Postgres. Catering and the kitchen sheet, online booking,
+                    multi-day bookings, AI on the lead, a public API, signed webhooks and a Claude connector.</p>
+                </div>
+                <div class="rt-item">
+                    <span class="rt-date">2 Nov</span>
+                    <h4>The demo wedding</h4>
+                    <p><code>/try</code>: a whole wedding simulated in five minutes for ten trades. A wedding that has
+                    happened becomes a read-only record, enforced by the database.</p>
+                </div>
+                <div class="rt-item">
+                    <span class="rt-date">13 Nov</span>
+                    <h4>Payments rework</h4>
+                    <p>Full Stripe accounts paid by direct charge, Stripe's fee passed on at cost, and connected-account
+                    webhooks that can't be forged by the account's own owner.</p>
+                </div>
+                <div class="rt-item">
+                    <span class="rt-date">14 Nov</span>
+                    <h4>Couples 1.2.0 &middot; Vendors 1.1.0</h4>
+                    <p>Both apps to both stores with 211 migrations and 90 functions in one ordered release:
+                    traditions, guests' questions and needs, Moments, invoices from a phone, a Bookkeeper role.</p>
+                </div>
+                <div class="rt-item">
+                    <span class="rt-date">16 Nov</span>
+                    <h4>Photo Studio</h4>
+                    <p>A Lightroom-style editor in the browser that opens camera RAW, and a patch-notes pipeline that
+                    starts in Notion.</p>
+                </div>
+                <div class="rt-item rt-now">
+                    <span class="rt-date">Late Nov</span>
+                    <h4>Staff access &amp; planners</h4>
+                    <p>Per-person ownership and owner-set grants in the staff console; planner tools in the Vendors
+                    app. In testing.</p>
+                </div>
             </section>
 
             <h2 class="veil-section-head">SYSTEM <span class="text-red">ARCHITECTURE</span></h2>
@@ -99,37 +160,46 @@
             <div class="content-grid">
                 <article class="content-block">
                     <div class="text-content">
-                        <h3>01. Two Products, One Source of Truth</h3>
+                        <h3>01. Three Clients, One Source of Truth</h3>
                         <p>
-                            The platform deploys as <strong>two independent builds out of one repository</strong>. The
-                            consumer app is an Expo / React Native codebase that compiles to iOS, Android <em>and</em> a
-                            web bundle from the same source. The marketing site and the vendor portal are a separate
-                            Next.js 15 application. They are deliberately decoupled: different frameworks, different
-                            build steps, and a marketing typo should never trigger a React Native bundle rebuild.
+                            The platform deploys as <strong>three independent builds out of one repository</strong>.
+                            The couples app is an Expo / React Native codebase that compiles to iOS, Android <em>and</em>
+                            a web bundle from the same source. <strong>The Veil Vendors</strong> is a second Expo app
+                            with its own bundle ID, URL scheme, EAS project and store listings. The marketing site,
+                            the vendor portal and the staff console are a separate Next.js 16 application. They are
+                            deliberately decoupled: a marketing typo should never trigger a native rebuild.
                         </p>
                         <p>
-                            Both talk to the same PostgreSQL 17 instance through an anonymous key, which means
+                            All three talk to the same PostgreSQL 17 instance through an anonymous key, which means
                             <strong>row-level security is the only real boundary</strong> &mdash; there is no trusted
                             middle tier to hide behind. Anything that must not be forgeable (prices, entitlements,
-                            wedding dates, role checks) is resolved server-side inside Postgres or a Deno edge function.
+                            wedding dates, role checks, plan limits) is resolved server-side inside Postgres or a Deno
+                            edge function.
+                        </p>
+                        <p>
+                            The two apps never overlap. A business account that signs into the couples app is handed
+                            off to Vendors, a couple who signs into Vendors is handed back, and push tokens carry the
+                            app they belong to, so a phone only gets the notifications for the account signed in on it.
                         </p>
                     </div>
                     <div class="image-content">
 <pre class="arch-diagram">
-        ┌──────────────────────────────────┐
-        │   PostgreSQL 17  ·  us-east-1    │
-        │   auth · storage · RLS · edge    │
-        └────────────────┬─────────────────┘
-                         │  anon key + RLS
-         ┌───────────────┴────────────────┐
-         │                                │
-┌────────▼─────────┐          ┌───────────▼──────────┐
-│  CONSUMER APP    │          │  NEXT.JS 15          │
-│  Expo / RN + Web │          │                      │
-│  iOS · Android   │          │  (marketing)  public │
-│  app.theveil…    │          │  /portal  vendor CRM │
-│                  │          │  /admin   staff ops  │
-└──────────────────┘          └──────────────────────┘
+            ┌──────────────────────────────────┐
+            │   PostgreSQL 17  ·  us-east-1    │
+            │  RLS · 1,000+ migrations · auth  │
+            │  140 Deno edge functions · cron  │
+            └────────────────┬─────────────────┘
+                             │  anon key + RLS
+       ┌─────────────────────┼─────────────────────┐
+       │                     │                     │
+┌──────▼────────┐   ┌────────▼────────┐   ┌────────▼─────────┐
+│ THE VEIL      │   │ THE VEIL        │   │ NEXT.JS 16       │
+│ couples+guest │   │ VENDORS         │   │                  │
+│ Expo · RN+Web │   │ Expo · RN       │   │ (marketing) site │
+│ iOS · Android │   │ iOS · Android   │   │ /try  simulator  │
+│ RevenueCat    │   │ Stripe Terminal │   │ /portal  CRM     │
+│               │   │ ↳ embeds portal │──▶│ /admin  staff    │
+└───────────────┘   └─────────────────┘   └──────────────────┘
 </pre>
                     </div>
                 </article>
@@ -141,7 +211,7 @@
                             Five distinct human roles touch a single wedding &mdash; host, secondary host, co-planner,
                             day-of coordinator and plain guest &mdash; and none of them exist as a row in a roles table.
                             Access is <strong>derived</strong> by two SQL predicates plus seven module-scoped grants,
-                            and those guard all ~27 shared tables, which means a role can never drift out of sync with
+                            and those guard every shared table, which means a role can never drift out of sync with
                             the permission it implies.
                         </p>
                         <p>
@@ -149,7 +219,9 @@
                             cash funds, Stripe Connect accounts, payment links, shipping address) is restricted to the
                             host and an active secondary host; a co-planner or coordinator is denied every write.
                             <strong>Tier B &mdash; planning</strong> (guest list, itinerary, seating, notes, vows,
-                            vendor bookings, activity log) is open to collaborators.
+                            vendor bookings, activity log) is open to collaborators &mdash; and since October, a
+                            co-planner's change to the plan arrives as a <em>request</em> showing only the diff, which
+                            the couple or their partner approves.
                         </p>
                         <p>
                             Module-level delegation is enforced <em>in the database</em>, not the UI. Before that
@@ -183,9 +255,9 @@
                         <p>
                             A plain guest reads <strong>zero rows</strong> of the guest list &mdash; including their own.
                             Every guest action instead runs through a <code>SECURITY DEFINER</code> function scoped to
-                            the caller's claimed seat: RSVP status, dietary notes, plus-ones, party members, table
-                            assignment. The guard lives in the function signature, so there is no policy surface for a
-                            crafted request to probe.
+                            the caller's claimed seat: RSVP status, dietary notes, dinner choice, plus-ones, party
+                            members, table assignment. The guard lives in the function signature, so there is no policy
+                            surface for a crafted request to probe.
                         </p>
                         <p>
                             The same pattern secures partner linking. The secondary-host table has <strong>no UPDATE
@@ -196,13 +268,13 @@
                         </p>
                         <p>
                             The product payoff is the <strong>Guest Passport</strong>: a guest scans a QR roster code or
-                            opens an invite link and gets the itinerary, dress code, their seating assignment, the
+                            opens an invite link and gets the itinerary, dress code, their seat, their meal, the
                             registry and a message thread &mdash; with no account, no app install, and no access to a
                             single byte of the couple's private planning data.
                         </p>
                     </div>
                     <div class="image-content">
-                        <img src="../../Images/TheVeil/App_Home.png" alt="The Veil consumer app home dashboard" class="phone-shot">
+                        <img src="../../Images/TheVeil/2026/Couples_Everything.jpg" alt="The Veil couples app: guests and RSVPs, the seating floor plan and the wedding home screen" class="phone-shot" loading="lazy">
                     </div>
                 </article>
 
@@ -217,9 +289,9 @@
                         </p>
                         <p>
                             Everything <em>collaborative</em> is fully relational: guest list, itinerary events, seating
-                            tables, table assignments, registry items, vendor bookings and roughly twenty more, each
-                            with its own RLS policies. That is the right shape for data a second person has to be
-                            allowed &mdash; and denied &mdash; access to.
+                            tables, table assignments, registry items, vendor bookings and dozens more, each with its
+                            own RLS policies. That is the right shape for data a second person has to be allowed
+                            &mdash; and denied &mdash; access to.
                         </p>
                         <p>
                             The consequence is the part worth knowing, and it is documented in the architecture notes
@@ -229,7 +301,215 @@
                         </p>
                     </div>
                     <div class="image-content">
-                        <img src="../../Images/TheVeil/App_FloorPlanner.png" alt="Drag-and-drop floor planner with seating assignment" class="phone-shot">
+                        <img src="../../Images/TheVeil/2026/Couples_Budget.jpg" alt="The couples app budget screen: target, allocated and spent by category" class="phone-shot" loading="lazy">
+                    </div>
+                </article>
+            </div>
+
+            <!-- ================= NEW: VENDORS APP + SIMULATOR ================= -->
+            <h2 class="veil-section-head">THE SECOND APP &amp; <span class="text-red">THE CONNECTED WEDDING</span></h2>
+
+            <div class="content-grid">
+                <article class="content-block">
+                    <div class="text-content">
+                        <p class="new-tag">New since September</p>
+                        <h3>05. The Veil Vendors: A Native App That Borrows the Portal Safely</h3>
+                        <p>
+                            The business side got its own native app rather than a mode inside the couples app. What a
+                            vendor does twenty times a day is <strong>native</strong>: Today (who's waiting on a reply,
+                            today's tours, holds about to lapse), the pipeline, live message threads, a 60-day calendar,
+                            invoices with a quick invoice, "they paid me directly", the day sheet with crew call times,
+                            and Run the day for coordinators &mdash; one box that reaches the couple, every vendor and
+                            every guest.
+                        </p>
+                        <p>
+                            What is rare and dense &mdash; the quote builder, contracts, the itemised invoice, the
+                            floor-plan editor &mdash; is the web portal, embedded and already signed in. The hand-off is
+                            the security-sensitive part: the page receives the app's <strong>short-lived access token
+                            only, never the refresh token</strong>, and only on the production domain. The portal's
+                            embedded mode hides its own navigation, and signing out inside it can never sign the app out.
+                        </p>
+                        <p>
+                            The native shell is also where hardware lives: <strong>Tap to Pay</strong> on the Stripe
+                            Terminal SDK (a Terminal Location created from the business's address the first time,
+                            owners and managers only; built, and shipping switched off for now), and <strong>tour notes by voice</strong> &mdash; a two-minute
+                            recorder whose audio is transcribed into a structured note and then discarded, not kept.
+                        </p>
+                    </div>
+                    <div class="image-content">
+                        <img src="../../Images/TheVeil/2026/Vendors_Everything.jpg" alt="The Veil Vendors app: leads, calendar and Today screens" class="phone-shot" loading="lazy">
+                    </div>
+                </article>
+
+                <article class="content-block stacked">
+                    <div class="text-content">
+                        <p class="new-tag">New since September</p>
+                        <h3>06. A Whole Wedding in Five Minutes, With No Backend</h3>
+                        <p>
+                            A wedding vendor won't sign up for software to find out what it does, so the product needed
+                            to explain itself. <strong>theveilwedding.com/try</strong> is a full simulation of running one
+                            wedding as a vendor: answer Maya &amp; Jordan's first message, hold their date against a
+                            competing couple, send a quote with extras they can tick, get it signed and the deposit paid,
+                            watch their plan arrive on your lead, absorb a timeline change, run the day and read their
+                            review &mdash; with <em>the couple's phone running beside your portal the whole time</em>.
+                        </p>
+                        <p>
+                            It is ten trades (venue, caterer, photographer, DJ, planner, officiant, stationer, hair and
+                            makeup, transport, photo booth) built from one scene engine &mdash; chat, hold, quote, shared,
+                            day, after, review &mdash; with each trade's story as data. <strong>All of it is local
+                            state</strong>: nothing signs in, saves, sends or charges, so it can sit on the public site
+                            with no abuse surface at all. A <code>?kiosk=1</code> mode turns it into an expo-booth
+                            tablet: no site navigation, a QR code to carry on on your own phone, and a fresh start after
+                            three quiet minutes.
+                        </p>
+                    </div>
+                    <div class="image-content">
+                        <img src="../../Images/TheVeil/2026/Demo_Quote.jpg" alt="The demo wedding: sending a quote with optional extras from the vendor portal while the couple's phone shows the conversation" class="ui-clip" loading="lazy">
+                        <p class="img-caption">Step 5 of 13 in the venue story: one message carries the package, the deposit, the extras the couple can add and the contract. Captured from the running app.</p>
+                    </div>
+                </article>
+
+                <article class="content-block stacked">
+                    <div class="text-content">
+                        <p class="new-tag">New since September</p>
+                        <h3>07. The Couple's Plan Reaches the Vendor as They Make It</h3>
+                        <p>
+                            This is the thesis of the product, and the reason the two halves share one database. Guests
+                            choose their dinner when they RSVP; the booked caterer's lead shows the totals by dish, a
+                            dish-by-table grid, and dietary needs by seat once the list locks. The <strong>kitchen
+                            sheet</strong> is one printable page per booking, and each print lists <em>what changed since
+                            the last one</em> &mdash; because the failure mode in a real kitchen is a stale printout.
+                        </p>
+                        <p>
+                            A quote whose lines are priced per guest <strong>follows the RSVP count</strong>: the final
+                            count locks on the vendor's own date, and a top-up for the extra guests is produced from it.
+                            The RSVP also asks about access, diet and travel needs, and each one is routed <strong>only
+                            to the booked vendors who handle it</strong> &mdash; a wheelchair note goes to the venue, a nut
+                            allergy (with how serious it is) to the caterer &mdash; and the guest sees exactly who will be
+                            told before saving.
+                        </p>
+                    </div>
+                    <div class="image-content">
+                        <img src="../../Images/TheVeil/2026/Demo_Shared.jpg" alt="A caterer's lead showing dinner choices and dietary needs counted from every RSVP, next to the couple's guest screen with the final count locked" class="ui-clip" loading="lazy">
+                        <p class="img-caption">The caterer's view of "What the couple has shared": 146 attending, counted by dish, with dietary needs by seat. On the right, the couple's phone shows the final count locked at 146 and the per-guest top-up.</p>
+                    </div>
+                </article>
+
+                <article class="content-block stacked">
+                    <div class="text-content">
+                        <p class="new-tag">New since September</p>
+                        <h3>08. Running the Day &mdash; Then Freezing It</h3>
+                        <p>
+                            On the day, the venue's coordinator works one live timeline: start a moment, mark it done,
+                            run fifteen minutes late, and the couple, every vendor and (optionally) every guest see it
+                            at once. When the couple moves a moment beforehand, the vendor sees everything after it
+                            and can <strong>shift the whole tail by the same amount in one tap</strong>.
+                        </p>
+                        <p>
+                            The actual start times are data, not decoration. <strong>Moments</strong> sorts guests'
+                            photos by when each moment <em>really</em> happened &mdash; "planned for 4:30, started at
+                            4:38, so that's where these photos sit" &mdash; rather than by the plan.
+                        </p>
+                        <p>
+                            And once it's over, <strong>a wedding that has happened is a record</strong>. From the day
+                            after a booking's last day (in Eastern time), the day's editors go read-only and the
+                            database function that edits a lead refuses its date, guest count and budget. Payments,
+                            refunds, a final invoice for extras, deliveries, the conversation and the review stay open.
+                            It shipped to production only after a rolled-back trial against the live function body.
+                        </p>
+                    </div>
+                    <div class="image-content">
+                        <img src="../../Images/TheVeil/2026/Demo_DayOf.jpg" alt="Run the day: the live timeline in the vendor portal and on the couple's phone, with Introductions happening now" class="ui-clip" loading="lazy">
+                        <p class="img-caption">Run the day: the same live timeline on the coordinator's portal and the couple's phone, with guests and vendors checked in.</p>
+                    </div>
+                </article>
+
+                <article class="content-block">
+                    <div class="text-content">
+                        <p class="new-tag">New since September</p>
+                        <h3>09. Start From How They Celebrate</h3>
+                        <p>
+                            Onboarding now asks how a couple is celebrating &mdash; Catholic Mass, Protestant, Southern,
+                            courthouse, military, Western ranch and more, American traditions first &mdash; and previews
+                            exactly which events and checklist steps that adds before anything is applied. The plan
+                            starts from the couple's real wedding instead of a generic template.
+                        </p>
+                        <p>
+                            After the wedding, thank-you notes, gifts and vendor reviews live in one place, and
+                            reviews feed straight back into the marketplace. The vendor list's "Top rated" now puts
+                            businesses on The Veil first, ordered by The Veil's own reviews rather than an imported
+                            rating, which is the incentive that turns couples into the marketplace's supply of trust.
+                        </p>
+                    </div>
+                    <div class="image-content">
+                        <img src="../../Images/TheVeil/2026/Couples_Traditions.jpg" alt="Pick your traditions in onboarding, and see what each adds to the plan" class="phone-shot" loading="lazy">
+                    </div>
+                </article>
+            </div>
+
+            <!-- ================= NEW: PHOTO STUDIO ================= -->
+            <h2 class="veil-section-head">PHOTO STUDIO: <span class="text-red">A RAW EDITOR IN THE BROWSER</span></h2>
+
+            <div class="content-grid">
+                <article class="content-block">
+                    <div class="text-content">
+                        <p class="new-tag">New since September</p>
+                        <h3>10. Two Renderers That Must Agree to the Pixel</h3>
+                        <p>
+                            Photographers live in Lightroom, so the editor had to feel like its Develop module: a
+                            full-window workspace with a tool rail, a filmstrip with picks, rejects and stars, brush and
+                            heal tools with a ring at the real size, linear and radial masks with handles, crop with
+                            thirds, a histogram with clipping, before/after split and side-by-side, and Lightroom
+                            Classic's keyboard shortcuts.
+                        </p>
+                        <p>
+                            The hard part is speed without lying. The <strong>exact</strong> render runs on the CPU in a
+                            worker. While a slider moves, a <strong>WebGL2 shader</strong> draws colour, tone and HSL
+                            through the same 33&sup3; look-up table, carrying the worker's masks, clarity and sharpening
+                            along. The shader shows <code>LUT_now(A) + (Full &minus; LUT_then(A))</code>: today's colour
+                            table applied to the pre-colour pixels, plus the residual of everything the GPU can't
+                            compute. When the worker lands, the residual is zero &mdash; so a settled preview is the
+                            worker's render <strong>pixel for pixel</strong>, and nothing visibly "pops".
+                        </p>
+                        <p>
+                            The preview proxy is 2,560 px; zooming past it renders the visible region from the
+                            full-size original. No WebGL2 falls back to a 2D path, and saves always render on the CPU
+                            at full size.
+                        </p>
+                    </div>
+                    <div class="image-content">
+                        <img src="../../Images/TheVeil/2026/Vendors_PhotoStudio.jpg" alt="Photo Studio: split before/after, the Basic light and colour panel, and the filmstrip" class="phone-shot" loading="lazy">
+                    </div>
+                </article>
+
+                <article class="content-block">
+                    <div class="text-content">
+                        <p class="new-tag">New since September</p>
+                        <h3>11. Camera RAW, Lazy WASM, and Never Losing Work</h3>
+                        <p>
+                            Photo Studio opens <strong>camera RAW</strong> &mdash; CR2, CR3, NEF, ARW, DNG, RAF, ORF,
+                            RW2 and the rest &mdash; developed in the browser by LibRaw compiled to WebAssembly. The
+                            single-threaded build runs in a <strong>module worker loaded only when a RAW is
+                            opened</strong>, so no other page pays for it. The camera's embedded preview is shown first,
+                            sized as the developed photo so nothing shifts when it swaps; a 45 MP file develops in about
+                            two seconds, and moving to another photo cancels a develop that hasn't finished.
+                        </p>
+                        <p>
+                            Work is never lost. Each changed photo's <em>recipe</em> &mdash; the settings, not pixels
+                            &mdash; is written to local storage 600 ms after a change and immediately when the page hides,
+                            and comes back after a reload, a closed tab or a crash. "Changed" is computed exactly against
+                            what the base version already has saved, the save queue never saves the same photo twice,
+                            and leaving with unsaved work asks first.
+                        </p>
+                        <p>
+                            The AI tools (remove, relight, select subject, denoise, upscale) send <strong>only what the
+                            step needs</strong> &mdash; the painted crop and its mask, or a display-size copy &mdash; stream
+                            the provider's answer back and keep nothing; the user is told before the first run. They are
+                            metered against the business's monthly pool and shipped switched off.
+                        </p>
+                    </div>
+                    <div class="image-content">
+                        <img src="../../Images/TheVeil/2026/Vendors_BeforeAfter.jpg" alt="Photo Studio side-by-side view: before, and after with the Warm film preset" class="phone-shot" loading="lazy">
                     </div>
                 </article>
             </div>
@@ -239,13 +519,12 @@
             <div class="content-grid">
                 <article class="content-block">
                     <div class="text-content">
-                        <h3>05. Payments: The Client Never Sends a Price</h3>
+                        <h3>12. Payments: The Client Never Sends a Price</h3>
                         <p>
-                            Five payment flows run through Stripe, Stripe Connect and RevenueCat: consumer subscriptions on web,
-                            the same subscriptions through the app stores, guest contributions to cash funds,
-                            couple-to-vendor booking payments, and vendor Pro subscriptions. Platform fees are charged
-                            at the edge &mdash; 1.5% on cash funds (waived on Plus) and 3% on vendor bookings (waived on
-                            Pro).
+                            Payment flows run through Stripe, Stripe Connect, Stripe Terminal and RevenueCat: consumer
+                            subscriptions on web and through the app stores, guest contributions to cash funds and group
+                            gifts, couple-to-vendor deposits, instalments and autopay, invoices, tap-to-pay in person, and
+                            vendor plan subscriptions.
                         </p>
                         <p>
                             The client sends a <strong>plan name</strong>, never an amount. The edge function looks up
@@ -255,64 +534,119 @@
                             wins.
                         </p>
                         <p>
-                            The Stripe webhook is the <strong>single, idempotent writer</strong> of booking rows on payment, keyed
-                            on the checkout session id and idempotent against Stripe's at-least-once delivery. That one
-                            row then feeds both the couple's budget ledger and the day-of vendor sheet, so the two
-                            physically cannot disagree about who is showing up.
+                            The Stripe webhook is the <strong>single, idempotent writer</strong> of booking rows on
+                            payment, keyed on the checkout session and safe against Stripe's at-least-once delivery.
+                            That one row then feeds both the couple's budget ledger and the vendor's day sheet, so the
+                            two physically cannot disagree about who is showing up.
                         </p>
                     </div>
                     <div class="image-content">
                         <div class="fee-table">
-                            <div class="ft-row ft-head"><span>Flow</span><span>Fee</span></div>
+                            <div class="ft-row ft-head"><span>Flow</span><span>Platform fee</span></div>
                             <div class="ft-row"><span>Couple subscribes to Plus</span><span>&mdash;</span></div>
-                            <div class="ft-row"><span>Guest contributes to a cash fund</span><span>1.5% &middot; <em>0% on Plus</em></span></div>
-                            <div class="ft-row"><span>Couple pays a vendor</span><span>3% &middot; <em>0% on Pro</em></span></div>
-                            <div class="ft-row"><span>Vendor subscribes to Pro</span><span>&mdash;</span></div>
+                            <div class="ft-row"><span>Guest gives to a cash fund</span><span>1.5% &middot; <em>0% on Plus</em></span></div>
+                            <div class="ft-row"><span>Couple pays a vendor</span><span>3% &middot; <em>0% on a paid plan</em></span></div>
+                            <div class="ft-row"><span>Card processing on vendor payments</span><span>Stripe's fee, at cost</span></div>
+                            <div class="ft-row"><span>Vendor subscribes to a plan</span><span>&mdash;</span></div>
                         </div>
                         <p class="img-caption">
                             Entitlement for the one-time "whole wedding" plan is a hard expiry column set to the
-                            wedding date plus 60 days &mdash; and the wedding date is resolved server-side, never taken
-                            from the request, because a client-supplied date is a date a client can set to 2099.
+                            wedding date plus 60 days &mdash; and the wedding date is resolved server-side, because a
+                            client-supplied date is a date a client can set to 2099.
                         </p>
                     </div>
                 </article>
 
                 <article class="content-block">
                     <div class="text-content">
-                        <h3>06. The AI DJ &mdash; Three Signals, Thirteen Briefs</h3>
+                        <p class="new-tag">New since September</p>
+                        <h3>13. The Payments Rework: Who Pays Stripe, and Who Can Lie to the Webhook</h3>
                         <p>
-                            The AI curation engine behind the music takes three inputs, and the entire job is keeping them distinct.
-                            <strong>The questionnaire</strong> is explicit instruction, so it wins as a hard constraint.
-                            <strong>Spotify</strong> supplies taste texture &mdash; and the genre tags inferred for a
-                            couple's artists turn out to be far more useful than the artist names, because nobody wants
-                            their most-played track playing at their parents' dance. <strong>The moment</strong> supplies
-                            function.
+                            Originally every vendor had an Express account and the platform absorbed Stripe's
+                            processing and payout costs. In November that was reworked end to end. New businesses get a
+                            <strong>full Stripe account</strong> (Accounts v2) and every payment to them is a
+                            <strong>direct charge</strong> on their own account, with only The Veil's fee as the
+                            application fee &mdash; Stripe's costs and disputes sit with the account, not the platform.
+                            Existing Express accounts pass Stripe's card fee back <em>at cost</em> from a notified date:
+                            the dearest allowed method is charged up front and the webhook gives back the excess once
+                            Stripe reports what it actually charged.
                         </p>
                         <p>
-                            "Processional" is a job, not a genre: it has to carry a person up an aisle at walking pace,
-                            so its brief asks for a singable melody at roughly 60&ndash;80 BPM with an unmistakable
-                            downbeat. All thirteen sections of the night carry their own sonic brief. Six of them used
-                            to fall through to "curate appropriate wedding music", which is no direction at all &mdash;
-                            cocktail hour and the last dance were being handed the same prompt.
+                            Direct charges open a subtle hole. The owner of a full account can create PaymentIntents and
+                            Checkout sessions <em>on their own account</em>, and those events arrive at the platform's
+                            webhook looking genuine &mdash; enough, naively, to grant themselves a plan or fake a guest's
+                            gift. So the server stamps every payment it creates with an <strong>HMAC mark over the
+                            account, amount, application fee and metadata</strong>, and connected-account events are
+                            acted on only when the mark verifies. Disputes on payments taken outside The Veil are
+                            ignored, every payment records its charge model, and refunds look the payment up where it
+                            was made rather than by the account's model today.
                         </p>
                         <p>
-                            The earlier version also requested a Spotify scope it never actually held, so the taste
-                            lookup silently 403'd and fell through to the literal string "Popular Artists". Fixing that
-                            was less about prompting than about noticing a failure that looked like a working feature.
+                            All of it shipped behind switches, each dated, with the Terms, the in-app money panels and
+                            the guests' gift sheets rewritten so no line ever claims a gift arrives "in full".
                         </p>
                     </div>
                     <div class="image-content">
-                        <img src="../../Images/TheVeil/App_Itinerary.png" alt="Live itinerary with AI-generated events" class="phone-shot">
+<pre class="arch-diagram">
+ connected-account event arrives
+        │
+        ▼
+ metadata.veil_direct present?
+        │ no ──► ignore (made outside The Veil)
+        ▼ yes
+ HMAC(secret, account · amount ·
+      application_fee · metadata)
+        │ mismatch ──► ignore + log
+        ▼ match
+ act: booking row · plan · gift
+      · refund · dispute record
+        │
+        ▼
+ refunds keep Stripe's fee;
+ fee give-back recorded once
+</pre>
+                        <p class="img-caption">Only payments the server itself created can move money or entitlements, whoever owns the account the event came from.</p>
                     </div>
                 </article>
 
                 <article class="content-block">
                     <div class="text-content">
-                        <h3>07. A Checklist That Is a Dependency Graph</h3>
+                        <p class="new-tag">Expanded since September</p>
+                        <h3>14. AI That Cites Its Source or Says "I Don't Know"</h3>
                         <p>
-                            The dependency-aware planning generator builds the checklist from the couple's date, budget and location as a set of
-                            tasks carrying <strong>day offsets relative to the wedding</strong>, a category, an
-                            estimated cost, and an index pointing at the task each one depends on. Booking a
+                            Every AI feature goes through one shared call that <strong>routes by task across two
+                            providers</strong> &mdash; short classifications to a small OpenAI model, long drafting and
+                            extraction to Claude &mdash; with a token ceiling and a fallback ceiling per task, and a
+                            daily allowance per account.
+                        </p>
+                        <p>
+                            <strong>Guests can ask the wedding website questions.</strong> The answering function sees
+                            only the facts the couple and their booked vendors chose to share, and the model must cite
+                            the facts it used. An answer that cites nothing, or cites a fact that isn't there, is
+                            treated as <em>unknown</em> and goes to the couple once &mdash; never guessed. Guests have no
+                            account, so it is limited per address, per wedding and platform-wide, failing closed.
+                        </p>
+                        <p>
+                            On the vendor side, <strong>Catch me up</strong> summarises where a lead stands, a reply
+                            draft knows whether the date is open, held or booked, and <strong>Start a quote</strong>
+                            picks the package and guest count from the inquiry &mdash; with prices taken only from the
+                            vendor's own package, never the model. Nothing is sent without a person. The same rule
+                            holds for Claude via MCP: a reply an assistant writes waits on the lead until a teammate
+                            approves it.
+                        </p>
+                    </div>
+                    <div class="image-content">
+                        <img src="../../Images/TheVeil/2026/Couples_GuestsAsk.jpg" alt="Guests ask questions on the wedding website; answers come only from the facts the couple shared" class="phone-shot" loading="lazy">
+                    </div>
+                </article>
+
+                <article class="content-block">
+                    <div class="text-content">
+                        <h3>15. A Checklist That Is a Dependency Graph</h3>
+                        <p>
+                            The planning generator builds the checklist from the couple's date, budget, location and
+                            traditions as a set of tasks carrying <strong>day offsets relative to the wedding</strong>, a
+                            category, an estimated cost, and an index pointing at the task each one depends on. Booking a
                             photographer depends on booking a venue; the graph knows it.
                         </p>
                         <p>
@@ -324,40 +658,39 @@
                         </p>
                         <p>
                             The generator falls back to a hand-authored template when the model is unavailable, so a
-                            failed AI call degrades into a perfectly usable default plan rather than an empty screen.
-                            It ships on the free tier deliberately: it is the feature that proves the product works
-                            before anyone is asked to pay.
+                            failed AI call degrades into a usable default plan rather than an empty screen. The same
+                            offset model now drives food prep timelines, which go onto the checklist and move with the
+                            date.
                         </p>
                     </div>
                     <div class="image-content">
-                        <img src="../../Images/TheVeil/App_Checklist.png" alt="AI-generated live checklist with auto-completed tasks" class="phone-shot">
+                        <img src="../../Images/TheVeil/2026/Couples_Plan.jpg" alt="The wedding-day timeline shared with vendors, and the generated checklist" class="phone-shot" loading="lazy">
                     </div>
                 </article>
 
                 <article class="content-block">
                     <div class="text-content">
-                        <h3>08. The Cold-Start Engine</h3>
+                        <h3>16. The Cold-Start Engine</h3>
                         <p>
                             A marketplace with no vendors is worthless to a couple, and a marketplace with no couples is
-                            worthless to a vendor. The incumbents solved that over a decade with a sales team. The
-                            engineering answer is to <strong>refuse to have an empty directory on day one</strong>:
-                            real local businesses sourced from Google Places render as storefronts before any of them
-                            have an account.
+                            worthless to a vendor. The engineering answer is to <strong>refuse to have an empty
+                            directory on day one</strong>: real local businesses sourced from Google Places render as
+                            storefronts before any of them have an account.
                         </p>
                         <p>
                             When a couple enquires about an unclaimed business, one call materialises a real profile row
-                            with a null owner and another finds the vendor and reaches out on the couple's behalf. The
-                            outreach is therefore never cold &mdash; it is <em>"a couple asked about you, by name, this
-                            week."</em> The vendor claims the storefront through a verification flow and the enquiry is
-                            already sitting in their inbox.
+                            with a null owner and another reaches out on the couple's behalf. The outreach is therefore
+                            never cold &mdash; it is <em>"a couple asked about you, by name, this week."</em> The vendor
+                            claims the storefront through a verification flow and the enquiry is already in their inbox.
+                            A venue's preferred-vendor list works the same way: a vendor recommended by a signed venue is
+                            a warm lead, and the email says who recommended them.
                         </p>
                         <p>
-                            Two decisions in there I would defend anywhere. The system <strong>refuses to invent an
-                            email address</strong>: it fetches the listing's own site and looks for an address the
-                            business actually published, and returns <em>not found</em> rather than guessing at
-                            <code>info@</code>. And live sending is gated behind an exact opt-in secret &mdash; unset,
-                            misspelled or forgotten all fail toward <em>never emailing a real business</em>, redirecting
-                            to an internal address instead.
+                            Two decisions I would defend anywhere. The system <strong>refuses to invent an email
+                            address</strong>: it fetches the listing's own site and looks for one the business actually
+                            published, returning <em>not found</em> rather than guessing at <code>info@</code>. And live
+                            sending is gated behind an exact opt-in secret &mdash; unset, misspelled or forgotten all
+                            fail toward <em>never emailing a real business</em>.
                         </p>
                     </div>
                     <div class="image-content">
@@ -382,7 +715,7 @@
         ▼
  Enquiry is waiting in the inbox
  Free: 3% on platform bookings
- Pro:  0% + verified badge
+ Paid plans: 0% + the full CRM
 </pre>
                     </div>
                 </article>
@@ -393,93 +726,106 @@
             <div class="content-grid">
                 <article class="content-block">
                     <div class="text-content">
-                        <h3>09. Vendor Portal, Staff Console &amp; Moderation</h3>
+                        <p class="new-tag">Rebuilt since September</p>
+                        <h3>17. Every Plan, Enforced in Postgres</h3>
                         <p>
-                            The Next.js side ships two authenticated products beyond the public site. The
-                            <strong>vendor portal</strong> is a working CRM: storefront editor, enquiry pipeline with a
-                            per-event day sheet, threaded messaging, availability calendar, billing, team seats and a
-                            social profile. The <strong>staff console</strong> covers acquisition, revenue, health,
-                            moderation, audit, outreach campaigns and the cold-start funnel.
+                            In October the plan tiers moved from the UI to the database. One migration rewrote the
+                            definer functions behind online booking, food-and-beverage minimums, the kitchen sheet,
+                            run-sheet knock-ons, quote extras, send-later, custom fields past three, webhooks and more
+                            so that <strong>each refuses a business whose plan doesn't include it</strong> &mdash; and a
+                            downgraded business stops sending webhooks on its own. Studio-only roles are guarded by a
+                            trigger on every path that can set a member's role, not only the one screen that offers it.
                         </p>
                         <p>
-                            Staff access is ranked <code>sales &lt; ops &lt; owner</code> and checked in Postgres, never
-                            in the browser. Sales sees aggregates and never sees anything naming a couple. The staff
-                            table itself has RLS enabled with <strong>no policies at all</strong> and grants revoked:
-                            a staff list that staff can edit from a web page is a staff list that can be escalated, so
-                            adding someone is a deliberate act at the database. The page reads it and cannot write to it.
+                            The portal still explains itself: a locked feature shows a card saying what it does and
+                            which plan has it. But the card is courtesy, not enforcement. Roles inside a business work
+                            the same way &mdash; a <strong>Bookkeeper</strong> sees reports, the year-end sales-tax report,
+                            what was collected and payouts, and never sees a client message or a wedding.
                         </p>
                         <p>
-                            Moderation removes a post by hiding rather than deleting, and every decision records who
-                            made it on both the report and the post &mdash; so a wrong call is recoverable and the
-                            evidence survives the decision.
+                            Pricing itself is still an engineering problem. Weddings invert subscription economics: a
+                            couple doesn't renew, they have the wedding and leave. So the couples' plan sells three
+                            durations of one feature set, the paywall reads the wedding date and leads with the plan
+                            that actually covers it, and the one-time plan is a payment, not a subscription that would
+                            quietly renew after the honeymoon.
                         </p>
                     </div>
                     <div class="image-content">
-                        <img src="../../Images/TheVeil/TheVeil_Site.png" alt="The Veil marketing site" class="ui-clip">
-                        <p class="img-caption">theveilwedding.com &mdash; the public site, vendor portal and staff console all ship from one Next.js 15 application.</p>
+                        <img src="../../Images/TheVeil/2026/Vendors_Bookkeeper.jpg" alt="Team roles in the vendor portal with Bookkeeper selected" class="phone-shot" loading="lazy">
                     </div>
                 </article>
 
                 <article class="content-block">
                     <div class="text-content">
-                        <h3>10. Pricing as an Engineering Problem</h3>
+                        <p class="new-tag">New since September</p>
+                        <h3>18. Staff Access: Ranks, Ownership and Grants</h3>
                         <p>
-                            Weddings invert subscription economics: a couple does not renew, they have the wedding and
-                            leave forever. So the product sells <strong>three durations of one identical feature
-                            set</strong> rather than three feature tiers &mdash; monthly, annual, and a one-time
-                            "through your wedding day" plan. A couple splitting a feature list across three prices has
-                            to work out what they are giving up, and the honest answer is nothing.
+                            The staff console grew from one founder to a team &mdash; ambassadors, a head of
+                            ambassadors, sales reps &mdash; and its access model had to grow with it without ever
+                            trusting the browser. Rank is still <code>sales &lt; ops &lt; owner</code>, checked in
+                            Postgres, and the staff table still has RLS with <strong>no policies at all</strong>: a staff
+                            list staff can edit from a web page is a staff list that can be escalated.
                         </p>
                         <p>
-                            Because onboarding captures the wedding date, the paywall <strong>reads it and leads with
-                            the plan that actually covers the wedding</strong>. Eighteen months out, an annual plan
-                            would expire weeks before the day &mdash; the worst possible moment and a refund
-                            conversation waiting to happen &mdash; so the one-time plan leads. Under six months, annual
-                            is worse value and the couple would feel it, so monthly leads. Every rung stays visible and
-                            buyable; the date only decides emphasis.
+                            On top of rank sits <strong>ownership</strong>. A sales rep sees, works and deletes only the
+                            leads, deals and expos assigned to them; whatever they import is theirs by an insert trigger,
+                            and keep-owner triggers stop them reassigning anything. Owner and ops can share an item, and
+                            a sharee can work it but not delete or move it. Every definer function that hands a rep
+                            rows &mdash; search, campaigns, the call planner, the weekly counts &mdash; applies the same rule.
                         </p>
                         <p>
-                            The one-time plan is implemented as a Stripe payment, not a 24-month subscription, because
-                            "one price, through your wedding day" must not quietly renew afterwards. And the checkout
-                            <strong>refuses a wedding date already in the past</strong> rather than charging for time
-                            the couple already has.
+                            On top of ownership sit <strong>grants</strong>: seven areas of the owner's pages, each Off,
+                            View or Edit per person, set only by the owner and audited. One function,
+                            <code>fn_admin_has_area(area, level)</code>, is the single check, and some things are never
+                            grantable at all &mdash; staff management, equity, the owner's pay and deleting company data.
+                            Every change was verified with impersonated, rolled-back transactions before it went
+                            anywhere near production.
                         </p>
                     </div>
                     <div class="image-content">
-                        <img src="../../Images/TheVeil/TheVeil_Banner.png" alt="The Veil store feature graphic" class="ui-clip">
+                        <div class="role-matrix staff-matrix">
+                            <div class="rm-head"><span>Layer</span><span>Decides</span><span>Enforced by</span></div>
+                            <div class="rm-row"><span>Rank</span><span>sales · ops · owner</span><span>definer fns</span></div>
+                            <div class="rm-row"><span>Ownership</span><span>whose rows</span><span>RLS + triggers</span></div>
+                            <div class="rm-row"><span>Sharing</span><span>work, not delete</span><span>share table</span></div>
+                            <div class="rm-row"><span>Grants</span><span>7 areas × off/view/edit</span><span>one function</span></div>
+                            <div class="rm-row"><span>Never</span><span>staff, equity, pay</span><span>not grantable</span></div>
+                        </div>
                         <p class="img-caption">
-                            Shipped to the <a href="https://apps.apple.com/app/id6794404859" target="_blank" style="color: var(--accent-red); text-decoration: none;">App Store</a> and
-                            <a href="https://play.google.com/store/apps/details?id=com.wiltinteractive.theveil" target="_blank" style="color: var(--accent-red); text-decoration: none;">Google Play</a> from a single Expo codebase, with store-parity
-                            pricing reconciled against the edge functions that actually charge.
+                            Named roles the owner edits, a first sign-in tour and a setup checklist ride on top of these
+                            layers; none of them can grant more than the layers allow.
                         </p>
                     </div>
                 </article>
 
                 <article class="content-block">
                     <div class="text-content">
-                        <h3>11. An API Other Software Can Build On</h3>
+                        <h3>19. An API Other Software Can Build On</h3>
                         <p>
-                            Businesses get a <strong>key-scoped public REST API</strong>. Every call goes through one
-                            database function that finds the key, checks the plan, the member's seat, the scope and
-                            the rate limit, runs the route as the member who made the key, and writes an audit row. A
-                            key can never read more than the person who created it.
+                            Businesses get a <strong>key-scoped public REST API</strong> with an OpenAPI document. Every
+                            call goes through one database function that finds the key, checks the plan, the member's
+                            seat, the scope and the rate limit, runs the route as the member who made the key, and
+                            writes an audit row. A key can never read more than the person who created it.
                         </p>
                         <p>
                             Outbound events are <strong>signed webhooks</strong>: an HMAC-SHA256 over the timestamp and
-                            body, so a receiver can reject forgeries and replays. Delivery is HTTPS-only, follows no
-                            redirects, and checks the endpoint's addresses first, so a customer-supplied URL can never
-                            point the platform at an internal network.
+                            body, retried and replayable from the log. Delivery is HTTPS-only, follows no redirects,
+                            and checks the endpoint's addresses first, so a customer-supplied URL can never point the
+                            platform at an internal network.
                         </p>
                         <p>
-                            The same gate backs a <strong>Zapier app</strong>, <strong>QuickBooks Online</strong>
-                            accounting sync, and an <strong>MCP server</strong> that Claude and ChatGPT connect to by
-                            signing in with OAuth 2.1. Every MCP tool is an API call underneath, so it inherits exactly
-                            the same keys, scopes, limits and audit trail.
+                            The same gate backs a <strong>Zapier app</strong>, <strong>QuickBooks Online</strong> and
+                            <strong>Xero</strong> accounting sync (Xero built, waiting to be switched on), a <strong>Lightroom Classic
+                            plugin</strong> in Lua that publishes straight to a couple's gallery (likewise), and an <strong>MCP server</strong> that Claude and
+                            ChatGPT connect to by signing in with OAuth 2.1. Every MCP tool is an API call underneath,
+                            so it inherits exactly the same keys, scopes, limits and audit trail &mdash; and the portal's
+                            own "Ask The Veil" chat runs on those same tools.
                         </p>
                     </div>
                     <div class="image-content">
 <pre class="arch-diagram">
  REST key · Zapier · MCP (OAuth 2.1)
+ Lightroom plugin · Ask The Veil
         │
         ▼
  api_call()  ── one gate in Postgres
@@ -491,6 +837,90 @@
         └─► events out as signed webhooks
               HMAC-SHA256(ts.body)
               https only · no redirects
+              retry · replay from log
+</pre>
+                    </div>
+                </article>
+
+                <article class="content-block">
+                    <div class="text-content">
+                        <h3>20. Vendor Portal, Moderation &amp; the Phone</h3>
+                        <p>
+                            The portal is a working CRM: storefront, inquiry forms, a pipeline split into upcoming and
+                            past weddings, quotes with packages the client chooses from, contracts with a plain-words
+                            summary of the key terms before signing, invoices with recurring billing and pay-by-bank
+                            discounts capped at the card fee avoided, crew shifts and tips, stock by date with clash
+                            warnings, change orders after signing, gift cards, a sales-tax report and per-trade tools
+                            from florist recipes to a photographer's proofing and delivery.
+                        </p>
+                        <p>
+                            In November every screen was reworked for a phone: touch-size targets on every control,
+                            wide tables that scroll on their own, no iPhone zoom on form fields, and Photo Studio's
+                            header collapsed to one row so the photo gets the room.
+                        </p>
+                        <p>
+                            Moderation removes a post by hiding rather than deleting, and every decision records who
+                            made it on both the report and the post &mdash; so a wrong call is recoverable and the evidence
+                            survives the decision.
+                        </p>
+                    </div>
+                    <div class="image-content">
+                        <img src="../../Images/TheVeil/2026/Vendors_Invoices.jpg" alt="The Veil Vendors: a quick invoice sheet and a booking's paid, unpaid and scheduled invoices" class="phone-shot" loading="lazy">
+                    </div>
+                </article>
+            </div>
+
+            <!-- ================= NEW: SHIPPING ================= -->
+            <h2 class="veil-section-head">HOW IT <span class="text-red">SHIPS</span></h2>
+
+            <div class="content-grid">
+                <article class="content-block">
+                    <div class="text-content">
+                        <p class="new-tag">New since September</p>
+                        <h3>21. Ship Dark, Switch On, Claim Only What's Live</h3>
+                        <p>
+                            Every new feature merges <strong>switched off</strong>. Switches live in a platform table and
+                            are read by one SQL function, <code>fn_switch_on()</code>, which the migrations reference
+                            nearly four hundred times; a switch that needs a server key does nothing until the key is set, and
+                            no switch needs a rebuild. That lets a store build carry features that wait on a review, a
+                            partner's approval or a legal notice period without forking the code.
+                        </p>
+                        <p>
+                            Each release has a written status &mdash; what is on, what is off, what is coming &mdash; and the
+                            public site, the store notes and the changelog are only allowed to claim what's on. The 14
+                            November release applied <strong>211 migrations and 90 edge functions</strong> in an order
+                            taken from production's own records.
+                        </p>
+                        <p>
+                            Patch notes are written in Notion, pulled by an edge function and published to
+                            <code>/updates</code>; the same pipeline emails each app's audience (resumable batches, one row
+                            per recipient so a send never repeats) and queues a social post per platform. It's built and
+                            waiting behind its own switch. Before every import, publish, test
+                            and send, a <strong>public-safety check</strong> blocks migration and PR numbers, snake_case
+                            identifiers, internal hostnames, email addresses and words like "switch" or "token", and
+                            a database CHECK makes it impossible to publish anything flagged.
+                        </p>
+                    </div>
+                    <div class="image-content">
+<pre class="arch-diagram">
+ code merged ─► switch OFF in prod
+        │
+        ▼
+ RELEASE_STATUS: on / off / soon
+        │            site + stores claim
+        │            only what is "on"
+        ▼
+ Notion page ─► patch-notes fn
+        │   public-safety check
+        │   (again before each step)
+        ▼
+ /updates ─► email per app
+          ─► social posts, +30 min
+        │
+        ▼
+ law watch: every legal document
+ tied to the laws it relies on,
+ re-checked monthly
 </pre>
                     </div>
                 </article>
@@ -503,19 +933,17 @@
                     <div class="p-icon"><i class="fas fa-layer-group"></i></div>
                     <h4>Migrations are append-only and numbered</h4>
                     <p>
-                        550 of them, applied in order, never edited after the fact. Every one carries a header
-                        explaining <em>why</em> &mdash; a convention, not decoration. The reasoning has repeatedly
-                        mattered more than the SQL, because the next person to touch a policy needs to know what it
-                        was protecting against.
+                        More than a thousand of them, applied in order, never edited after the fact. Every one carries a
+                        header explaining <em>why</em>. The reasoning has repeatedly mattered more than the SQL, because
+                        the next person to touch a policy needs to know what it was protecting against.
                     </p>
                 </div>
                 <div class="principle">
                     <div class="p-icon"><i class="fas fa-user-shield"></i></div>
                     <h4>RLS is the boundary; a hidden button proves nothing</h4>
                     <p>
-                        Permission changes are verified with impersonated, rolled-back transactions and the evidence is
-                        recorded in a role test plan. If the client is the only thing enforcing a rule, the rule is
-                        not enforced.
+                        Permission changes are verified with impersonated, rolled-back transactions on a separate test
+                        database first. If the client is the only thing enforcing a rule, the rule is not enforced.
                     </p>
                 </div>
                 <div class="principle">
@@ -533,27 +961,25 @@
                     <p>
                         Every RLS policy wraps its auth lookup in a scalar subquery, because a bare call is re-evaluated
                         <em>per row</em>. Every foreign key in the public schema carries a covering index &mdash; those
-                        columns are exactly what the policy predicates filter on. Redundant policies subsumed by a
-                        broader predicate were dropped rather than left to accumulate.
+                        columns are exactly what the policy predicates filter on.
                     </p>
                 </div>
                 <div class="principle">
-                    <div class="p-icon"><i class="fas fa-image"></i></div>
-                    <h4>No hotlinked images, ever</h4>
+                    <div class="p-icon"><i class="fas fa-toggle-off"></i></div>
+                    <h4>Everything new ships switched off</h4>
                     <p>
-                        Every asset ships bundled. A wedding guest opening an invite on venue wifi is the worst possible
-                        place to depend on a third-party CDN, and the day it matters is the one day that cannot be
-                        retried.
+                        A feature is on in production only when it's on in the status document. When a live function
+                        has to change, the migration edits its live definition by counted substitutions, which fail
+                        loudly if it has drifted instead of overwriting someone's fix.
                     </p>
                 </div>
                 <div class="principle">
                     <div class="p-icon"><i class="fas fa-file-shield"></i></div>
                     <h4>Claims get reconciled against code</h4>
                     <p>
-                        Pricing and tiering documents are periodically re-checked line by line against the gate that
-                        enforces them. Two drifts &mdash; an "unlimited" cap that was actually five, and a paid feature
-                        that had always been free &mdash; were caught before they reached a store listing. Where the
-                        document and the code disagree, the code is right.
+                        Pricing, tiering and marketing copy are re-checked line by line against the gate that enforces
+                        them. Where the document and the code disagree, the code is right &mdash; and every legal page
+                        sits on a law watch that names the rule it relies on.
                     </p>
                 </div>
             </section>
@@ -562,24 +988,24 @@
 
             <section class="stack-grid">
                 <div class="stack-card">
-                    <h4><i class="fas fa-mobile-screen"></i> Consumer App</h4>
+                    <h4><i class="fas fa-mobile-screen"></i> Two Native Apps</h4>
                     <ul>
-                        <li>React Native 0.81 + Expo 54</li>
-                        <li>React 19, React Native Web</li>
-                        <li>Reanimated, SVG, Maps, Camera</li>
-                        <li>RevenueCat (native IAP)</li>
-                        <li>Push notifications + deep links</li>
-                        <li>iOS &middot; Android &middot; Web from one source</li>
+                        <li>React Native 0.81 + Expo 54, React 19</li>
+                        <li>Couples: iOS &middot; Android &middot; Web from one source</li>
+                        <li>Vendors: separate bundle, scheme &amp; push</li>
+                        <li>RevenueCat (IAP) &middot; Stripe Terminal (Tap to Pay)</li>
+                        <li>Reanimated, SVG, Maps, Camera, Audio</li>
+                        <li>Push, deep links, embedded portal hand-off</li>
                     </ul>
                 </div>
                 <div class="stack-card">
-                    <h4><i class="fas fa-globe"></i> Web &amp; Portal</h4>
+                    <h4><i class="fas fa-globe"></i> Web, Portal &amp; Console</h4>
                     <ul>
-                        <li>Next.js 15 (App Router)</li>
-                        <li>TypeScript, Tailwind v4</li>
-                        <li>Framer Motion</li>
-                        <li>Route groups: marketing / portal / admin</li>
-                        <li>Invite + join hand-off routes</li>
+                        <li>Next.js 16 (App Router), React 19</li>
+                        <li>TypeScript, Tailwind v4, Framer Motion</li>
+                        <li>marketing / try / portal / admin</li>
+                        <li>WebGL2 shaders + workers (Photo Studio)</li>
+                        <li>LibRaw &rarr; WebAssembly (camera RAW)</li>
                         <li>Deployed on Vercel</li>
                     </ul>
                 </div>
@@ -588,25 +1014,23 @@
                     <ul>
                         <li>PostgreSQL 17 with RLS throughout</li>
                         <li><code>SECURITY DEFINER</code> access functions</li>
-                        <li>550 numbered migrations</li>
-                        <li>75 Deno edge functions</li>
-                        <li>Auth, storage, MFA / 2FA recovery</li>
-                        <li>Audit log + moderation queue</li>
+                        <li>1,000+ numbered migrations</li>
+                        <li>140 Deno edge functions + cron</li>
+                        <li>Platform switches, audit log, moderation</li>
+                        <li>Cloudflare R2 for galleries</li>
                     </ul>
                 </div>
                 <div class="stack-card">
                     <h4><i class="fas fa-plug"></i> Integrations</h4>
                     <ul>
-                        <li>Stripe + Stripe Connect</li>
-                        <li>OpenAI (music, checklist, moderation)</li>
-                        <li>Spotify (taste signal + export)</li>
-                        <li>Google Places &amp; Calendar</li>
-                        <li>Amazon product search / link parsing</li>
-                        <li>Transactional email + web push</li>
-                        <li>QuickBooks Online (OAuth, accounting sync)</li>
-                        <li>Public REST API, webhooks + a Zapier app</li>
-                        <li>MCP server with OAuth 2.1 (Claude, ChatGPT)</li>
-                        <li>Gmail API: paced outreach batches</li>
+                        <li>Stripe, Connect (Accounts v2), Terminal</li>
+                        <li>Anthropic Claude + OpenAI, routed per task</li>
+                        <li>Spotify, Google Places &amp; Calendar</li>
+                        <li>QuickBooks Online (Xero built)</li>
+                        <li>REST API, signed webhooks, Zapier app</li>
+                        <li>MCP server with OAuth 2.1</li>
+                        <li>Lightroom Classic plugin (Lua, built)</li>
+                        <li>Notion, Resend, Gmail API</li>
                     </ul>
                 </div>
             </section>
@@ -616,13 +1040,15 @@
                 <p>
                     Every hard problem in The Veil turned out to be the same problem in a different costume:
                     <strong>where does the truth live?</strong> Not in the client, which can be edited. Not in a
-                    document that says what the code does, which drifts. It lives in the database that grants the row,
-                    the function that charges the card, and the migration that explains why the policy is shaped the way
-                    it is. Everything above &mdash; the two predicates, the server-resolved price, the definer
-                    functions, the append-only migration history &mdash; is that one idea applied until it held.
+                    document that says what the code does, which drifts. Not in a webhook event, which the account's
+                    own owner can create. It lives in the database that grants the row, the function that charges the
+                    card, the mark the server signed, and the migration that explains why the policy is shaped the way
+                    it is. The second app, the simulator, the editor whose two renderers agree to the pixel &mdash;
+                    everything added since September is that one idea, applied again until it held.
                 </p>
                 <div class="closing-actions">
                     <a href="https://theveilwedding.com" target="_blank" class="btn-outline">VISIT THE VEIL</a>
+                    <a href="https://theveilwedding.com/try" target="_blank" class="btn-outline">TRY THE DEMO WEDDING</a>
                     <a href="https://apps.apple.com/app/id6794404859" target="_blank" class="btn-outline">APP STORE</a>
                     <a href="https://play.google.com/store/apps/details?id=com.wiltinteractive.theveil" target="_blank" class="btn-outline">GOOGLE PLAY</a>
                     <a href="../projects.html" class="btn-outline">ALL PROJECTS</a>
